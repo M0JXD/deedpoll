@@ -172,10 +172,19 @@ elseif arg[1] == 'b' or arg[1] == 'build' or not arg[1] then
 	build_windows('build/windows/lua54', luabin54_url, lfs54_url)
 
 	-- *nix build
+
+	-- string.replace source: Google's search AI. The LLM gave permission to use in a MIT project.
+
+	--- Performs a plain-text substring replacement without pattern matching.
+	-- Escapes all magic characters in both the search and replacement strings.
+	-- @tparam string str The input string to search within.
+	-- @tparam string find The plain-text substring to search for.
+	-- @tparam string replace The plain-text replacement string.
+	-- @tparam[opt] number n Maximum number of replacements to make (defaults to all).
+	-- @treturn string The modified string.
+	-- @treturn number The total number of replacements made.
 	function string.replace(str, find, replace, n)
-		-- Escape all punctuation/magic characters in the search string
 		local escaped_find = find:gsub("%p", "%%%0")
-		-- Escape '%' in the replacement string so capture groups like %1 aren't triggered
 		local escaped_replace = replace:gsub("%%", "%%%%")
 
 		return str:gsub(escaped_find, escaped_replace, n)
@@ -191,7 +200,7 @@ elseif arg[1] == 'b' or arg[1] == 'build' or not arg[1] then
 	-- Insert shebang
 	src_txt = '#!/usr/bin/env lua\n' .. src_txt
 	-- Embed ansicolors
-	src_txt = string.replace(src_txt, "require('lib.ansicolors')",
+	src_txt = src_txt:replace("require('lib.ansicolors')",
 		'(function() \n' .. ansicolors_txt .. 'end)()\n')
 
 	local file = io.open('build/deedpoll', 'w')
