@@ -59,13 +59,13 @@ EXAMPLES
   deedpoll replace "old" "new" -d old_ignore.txt
 ```
 
-### Color
+### Colour
 
 In most terminals, Deedpoll's output is colourful:
 
 - Directories are shown in bold blue, akin to `ls`.
 - In the case where a rename does not cause a change, Deedpoll uses a cyan arrow instead of a yellow one.
-- Parameters/option overviews and informational text use colours to make them easier to read.
+- Parameter/option overviews and informational text use colours to make them easier to read.
 
 ### Arguments
 
@@ -119,9 +119,8 @@ The build system makes bundles for Lua 5.2 and Lua 5.4, as the newer version's p
 
 Deedpoll includes its own "build" system and test suite created in Lua, contained across the *make* and *tests.lua* files.
 
-Deedpoll use a forked version of [ansicolors][1] to provide colours, which is bundled into the main source.
-*ansicolors* is also used for the *make* system, so is also stored separately under *lib/*.
-Deedpoll is written in such a way that updates to *ansicolors* can be easily pasted into the source code.
+Deedpoll and its make system use a forked version of *ansicolors* to provide colours, which is stored as git submodule under *lib*.
+*ansicolors* is embedded into Deedpoll when the Unix-like script is built to avoid it being a external dependency.
 
 Most of Deedpoll's code is handwritten, but in cases where it isn't are clearly commented in the source.
 Such snippets include:
@@ -135,18 +134,16 @@ If you are the license owner and wish to contest this, please open an issue or c
 
 The *make* system offers the following options:
 
-- build (default) - "Build" Deedpoll for the current platform into *build/* (inserting a shebang to the script)
+- build (default) - Create the "built" versions of Deedpoll into *build/*
 - install - Install to system, requires `build` to have been run previously.
 - uninstall - Uninstall from system. Note that the make system does not remember custom prefixes.
 - test - Run the test suite. Pass `-V` or `--verbose` to see Deedpoll's output for the tests.
-- clean - Delete *build/* and any lingering test files.
+- clean - Delete *build/* and any lingering test files generated from running tests.
 
-### Tests
+### Testing
 
 New tests are added to *tests.lua* with the `test{}` function.
-They are simply Lua tables detailing aspects of the test.
-
-Tests are of the form:
+They are simply Lua tables detailing aspects of the test, like so:
 
 ```lua
 -- Template for Deedpoll's tests.
