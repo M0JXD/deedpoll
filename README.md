@@ -180,8 +180,9 @@ test{
 - Find out why delete mode tests fail only on Windows XP (7 and later are fine).
 - Add option so output can be grid aligned:
     ```markdown
-    | file          | new          |
-    | file long.txt | new long.txt |
+    | file          | new          | CHANGED |
+    | file long.txt | new long.txt | CHANGED |
+    | new           | new          | SAME    |
     ```
 - For leading paths and recurse mode, use `tree` style output:
     ```
