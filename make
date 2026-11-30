@@ -70,7 +70,8 @@ if arg[1] == 't' or arg[1] == 'test' then
 				test.cmd = string.format('%s "%s"', test.cmd, file)
 			end
 		end
-		os.execute('lua ../' .. test.cmd:gsub('deedpoll', 'deedpoll.lua') .. null_redirect)
+		os.execute('LUA_PATH="../?.lua;;" lua ../' .. test.cmd:gsub('deedpoll', 'deedpoll.lua') ..
+			null_redirect)
 		-- We can nab Lua from our build on Windows
 		-- os.execute('..\\build\\windows\\lua52\\lua52.exe ../' ..
 		-- 	test.cmd:gsub('deedpoll', 'deedpoll.lua') .. null_redirect)
@@ -171,13 +172,30 @@ elseif arg[1] == 'b' or arg[1] == 'build' or not arg[1] then
 	build_windows('build/windows/lua54', luabin54_url, lfs54_url)
 
 	-- *nix build
-	-- Add shebang and call it a day
-	local source = io.open('deedpoll.lua')
+	function string.replace(str, find, replace, n)
+		-- Escape all punctuation/magic characters in the search string
+		local escaped_find = find:gsub("%p", "%%%0")
+		-- Escape '%' in the replacement string so capture groups like %1 aren't triggered
+		local escaped_replace = replace:gsub("%%", "%%%%")
+
+		return str:gsub(escaped_find, escaped_replace, n)
+	end
+
+	local src = io.open('deedpoll.lua')
+	local ansicolors = io.open('lib/ansicolors.lua')
+	local src_txt = src:read('*all')
+	local ansicolors_txt = ansicolors:read('*all')
+	src:close()
+	ansicolors:close()
+
+	-- Insert shebang
+	src_txt = '#!/usr/bin/env lua\n' .. src_txt
+	-- Embed ansicolors
+	src_txt = string.replace(src_txt, "require('lib.ansicolors')",
+		'(function() \n' .. ansicolors_txt .. 'end)()\n')
+
 	local file = io.open('build/deedpoll', 'w')
-	local src = source:read('*all')
-	source:close()
-	src = '#!/usr/bin/env lua\n' .. src
-	file:write(src)
+	file:write(src_txt)
 	file:close()
 
 	local cmd = 'chmod +x build/deedpoll'
