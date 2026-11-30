@@ -184,7 +184,6 @@ elseif arg[1] == 'b' or arg[1] == 'build' or not arg[1] then
 	function string.replace(str, find, replace, n)
 		local escaped_find = find:gsub("%p", "%%%0")
 		local escaped_replace = replace:gsub("%%", "%%%%")
-
 		return str:gsub(escaped_find, escaped_replace, n)
 	end
 
