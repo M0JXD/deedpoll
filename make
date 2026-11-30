@@ -4,7 +4,7 @@
 
 local lfs = require('lfs')
 local tests = require('tests')
-local colors = require('lib.ansicolors')
+local colors = require('lib.ansicolors.ansicolors')
 
 local isWindows = type(package) == 'table' and type(package.config) == 'string' and
 	package.config:sub(1, 1) == '\\'
@@ -121,13 +121,6 @@ elseif arg[1] == 'c' or arg[1] == 'clean' then
 		return true
 	end)
 
-elseif arg[1] == 'f' or arg[1] == 'fetch' then
-	io.write('FETCHING... ')
-	-- Fetch an updated ansicolors
-	local cmd =
-		'curl -L -s --output-dir lib -O https://raw.githubusercontent.com/M0JXD/ansicolors-ng/refs/heads/master/ansicolors.lua'
-	run_command(cmd, function() return lfs.attributes('lib/ansicolors.lua') end)
-
 elseif arg[1] == 'b' or arg[1] == 'build' or not arg[1] then
 	io.write('BUILDING... ')
 	io.flush()
@@ -154,7 +147,12 @@ elseif arg[1] == 'b' or arg[1] == 'build' or not arg[1] then
 
 		-- Fetch lfs.dll from ZeroBrane Studio
 		os.execute(string.format('curl -s -L -J --output-dir %s -O %s', path, url_dll))
+
+		-- Copy script and ansicolors
 		os.execute('cp deedpoll.lua ' .. path .. '/deedpoll.lua')
+		lfs.mkdir(path .. '/lib')
+		lfs.mkdir(path .. '/lib/ansicolors')
+		os.execute('cp lib/ansicolors/ansicolors.lua ' .. path .. '/lib/ansicolors/')
 
 		-- Create deedpoll.bat to launch
 		local file = io.open(path .. '/deedpoll.bat', 'w')
@@ -191,7 +189,7 @@ elseif arg[1] == 'b' or arg[1] == 'build' or not arg[1] then
 	end
 
 	local src = io.open('deedpoll.lua')
-	local ansicolors = io.open('lib/ansicolors.lua')
+	local ansicolors = io.open('lib/ansicolors/ansicolors.lua')
 	local src_txt = src:read('*all')
 	local ansicolors_txt = ansicolors:read('*all')
 	src:close()
@@ -200,7 +198,7 @@ elseif arg[1] == 'b' or arg[1] == 'build' or not arg[1] then
 	-- Insert shebang
 	src_txt = '#!/usr/bin/env lua\n' .. src_txt
 	-- Embed ansicolors
-	src_txt = src_txt:replace("require('lib.ansicolors')",
+	src_txt = src_txt:replace("require('lib.ansicolors.ansicolors')",
 		'(function() \n' .. ansicolors_txt .. 'end)()\n')
 
 	local file = io.open('build/deedpoll', 'w')

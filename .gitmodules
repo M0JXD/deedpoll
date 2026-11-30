@@ -1,0 +1,3 @@
+[submodule "ansicolors"]
+	path = lib/ansicolors
+	url = https://github.com/M0JXD/ansicolors-ng.git

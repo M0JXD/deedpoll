@@ -1,6 +1,6 @@
 -- Copyright 2026 Jamie Drinkell. MIT LICENSE.
 
-local colors = require('lib.ansicolors')
+local colors = require('lib.ansicolors.ansicolors')
 local lfs = require('lfs')
 
 --- Error printing utility.
