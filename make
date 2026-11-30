@@ -70,7 +70,8 @@ if arg[1] == 't' or arg[1] == 'test' then
 				test.cmd = string.format('%s "%s"', test.cmd, file)
 			end
 		end
-		os.execute('LUA_PATH="../?.lua;;" lua ../' .. test.cmd:gsub('deedpoll', 'deedpoll.lua') ..
+		local path_set = isWindows and 'set "LUA_PATH=..\\?.lua;;" &&' or 'LUA_PATH="../?.lua;;"'
+		os.execute(path_set .. ' lua ../' .. test.cmd:gsub('deedpoll', 'deedpoll.lua') ..
 			null_redirect)
 		-- We can nab Lua from our build on Windows
 		-- os.execute('..\\build\\windows\\lua52\\lua52.exe ../' ..
