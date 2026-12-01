@@ -180,6 +180,8 @@ test{
 - Find out why delete mode tests fail only on Windows XP (7 and later are fine).
 - Add option so output can be grid aligned:
     ```markdown
+    | ORIGINAL      | AFTER        | STATUS  |
+    | ------------- | ------------ | ------- |
     | file          | new          | CHANGED |
     | file long.txt | new long.txt | CHANGED |
     | new           | new          | SAME    |
